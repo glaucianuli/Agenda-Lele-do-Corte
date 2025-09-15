@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Cartão de Visita Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="img/favicon lele.ico" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .business-card {
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (min-width: 768px) {
+            .business-card {
+                flex-direction: row;
+            }
+        }
+
+        .card-left {
+            background: linear-gradient(135deg, #060522 0%, #254478 100%);
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex: 1;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 70%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 50px;
+            color: #6a11cb;
+        }
+
+        .name {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .title {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 20px;
+            transition: transform 0.3s;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+        }
+
+        .card-right {
+            padding: 40px;
+            flex: 2;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #060522;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .contact-info {
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            color: #333;
+        }
+
+        .contact-item i {
+            margin-right: 12px;
+            color: #060522;
+            font-size: 18px;
+            width: 24px;
+        }
+
+        .schedule-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #060522 0%, #254478 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.2);
+        }
+
+        .schedule-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px #060522;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #888;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="business-card">
+        <div class="card-left">
+            <div class="logo">
+                <img src="img/logo.lele.jpg" alt="logo Lele"
+                    style="height: 150px;border-radius: 50% ; box-shadow: 0 6px 10px rgba(37, 125, 150, 0.5);">
+
+
+            </div>
+            <h1 class="name">Lelê do Corte</h1>
+            <p class="title">Barbearia</p>
+
+            <div class="social-links">
+                <a href="https://www.instagram.com/leandroeltondias?igsh=MXh5ZGhocWd2eGZqeQ== "><i
+                        class="fab fa-instagram"></i></a>
+
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+
+                
+                <a href="#"><i class="fab fa-galeria"></i></a>
+            </div>
+        </div>
+
+        <div class="card-right">
+            <div class="contact-info">
+                <h2 class="section-title">Contatos</h2>
+
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>(15) 99769-2099</span>
+                </div>
+
+
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Iporanga, SP</span>
+                </div>
+
+
+
+                <div class="schedule">
+                    <h2 class="section-title">Agendamento Online</h2>
+                    <p>Agende seu horario pela minha agenda online.</p>
+                    <a href="agenda.html" class="schedule-button" rel="next">Agendar Horário</a>
+                </div>
+
+                <div class="footer">
+                    <p>© 2025 Leandro Elton Dias. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Função para redirecionar para WhatsApp
+            document.querySelector('.fa-whatsapp').closest('a').addEventListener('click', function (e) {
+                e.preventDefault();
+                window.open('https://wa.me/5515997692099', '_blank');
+            });
+
+            // Função para agenda online
+
+            // Aqui você pode redirecionar para o link real do seu sistema de agendamento
+            // window.location.href = 'https://sua-agenda-online.com';
+            ;
+        </script>
+</body>
+
+</html>

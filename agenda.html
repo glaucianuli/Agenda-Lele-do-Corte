@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="file:///d%3A/cartao%20de%20visita/AGENDA/agenda.html">
+    <link href="/agenda.html">
+    <title>Agenda Online Lelê</title>
+    <link rel="shortcut icon" href="img/favicon lele.ico" />
+
+    <style>
+        img {
+            position: fixed;
+            top: 0, 20cm;
+            right: 10px;
+            left: 0, 1px;
+            width: 300px;
+            padding: 20px;
+            border-radius: 150px;
+            position: center;
+
+
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+        }
+
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #060522 0%, #254478 100%);
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(40, 143, 164, 0.799);
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1d78cdec;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #dddddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #1a7bc0f6;
+            color: rgb(85, 11, 114);
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+
+        button:hover {
+            background-color: #6ed1e2e9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0cef4;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            font-weight: 600;
+        }
+
+        .btn-remover {
+            background-color: #e74c3c;
+            padding: 6px 12px;
+            font-size: 14px;
+        }
+
+        .btn-remover:hover {
+            background-color: #ed2711;
+        }
+
+        .mensagem {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+
+        .sucesso {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .erro {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Agenda Online</h1>
+
+        <div id="mensagem" class="mensagem"></div>
+
+
+        <form id="form-agenda">
+
+
+
+            <div class="form-group">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" required placeholder="Digite o nome">
+            </div>
+
+            <div class="form-group">
+                <label for="data">Data:</label>
+                <input type="date" id="data" required>
+            </div>
+
+            <div class="form-group">
+                <label for="horario">Horário:</label>
+                <input type="time" id="horario" required>
+            </div>
+
+            <button type="submit">Adicionar à Agenda</button>
+            <button type="button"><a href="index.html" class="schedule-button"> Página inicial</a></button>
+
+
+        </form>
+
+        <table id="tabela-agenda">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Data</th>
+                    <th>Horário</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <!-- Os compromissos serão inseridos aqui via JavaScript -->
+            </tbody>
+        </table>
+
+    </div>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('form-agenda');
+            const tabela = document.getElementById('tabela-agenda').getElementsByTagName('tbody')[0];
+            const mensagem = document.getElementById('mensagem');
+
+            // Carregar compromissos do localStorage ao iniciar
+            carregarCompromissos();
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const nome = document.getElementById('nome').value.trim();
+                const data = document.getElementById('data').value;
+                const horario = document.getElementById('horario').value;
+
+                if (nome && data && horario) {
+                    adicionarCompromisso(nome, data, horario);
+                    form.reset();
+                    exibirMensagem('Compromisso adicionado com sucesso!', 'sucesso');
+                } else {
+                    exibirMensagem('Por favor, preencha todos os campos.', 'erro');
+                }
+            });
+
+            function adicionarCompromisso(nome, data, horario) {
+                // Formatar a data para exibição (dd/mm/aaaa)
+                const dataFormatada = formatarData(data);
+
+                // Criar nova linha na tabela
+                const novaLinha = tabela.insertRow();
+                novaLinha.innerHTML = `
+                    <td>${nome}</td>
+                    <td>${dataFormatada}</td>
+                    <td>${horario}</td>
+                    <td><button class="btn-remover">Remover</button></td>
+                `;
+
+                // Adicionar evento de remoção
+                novaLinha.querySelector('.btn-remover').addEventListener('click', function () {
+                    novaLinha.remove();
+                    salvarCompromissos();
+                    exibirMensagem('Compromisso removido com sucesso!', 'sucesso');
+                });
+
+                // Salvar no localStorage
+                salvarCompromissos();
+            }
+
+            function formatarData(data) {
+                const [ano, mes, dia] = data.split('-');
+                return `${dia}/${mes}/${ano}`;
+            }
+
+            function salvarCompromissos() {
+                const compromissos = [];
+
+                for (let i = 0; i < tabela.rows.length; i++) {
+                    const cells = tabela.rows[i].cells;
+                    compromissos.push({
+                        nome: cells[0].textContent,
+                        data: cells[1].textContent,
+                        horario: cells[2].textContent
+                    });
+                }
+
+                localStorage.setItem('compromissos', JSON.stringify(compromissos));
+            }
+
+            function carregarCompromissos() {
+                const compromissosSalvos = JSON.parse(localStorage.getItem('compromissos')) || [];
+
+                compromissosSalvos.forEach(compromisso => {
+                    // Reverter a formatação da data para o formato yyyy-mm-dd
+                    const [dia, mes, ano] = compromisso.data.split('/');
+                    const dataInput = `${ano}-${mes}-${dia}`;
+
+                    adicionarCompromisso(compromisso.nome, dataInput, compromisso.horario);
+                });
+            }
+
+            function exibirMensagem(texto, tipo) {
+                mensagem.textContent = texto;
+                mensagem.className = 'mensagem ' + tipo;
+                mensagem.style.display = 'block';
+
+                setTimeout(function () {
+                    mensagem.style.display = 'none';
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+
+</html>
